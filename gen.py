@@ -81,7 +81,7 @@ T = {
         ("lyrics","Lyrics Sheet","Songtexte und Ideen als Liste oder Kacheln, in Bereichen sortiert und mit Farben.")],
   bh="Für dich und die Band", bp=["Was in Band Rehearsal steht, sieht die ganze Band. Du lädst Mitglieder per E-Mail ein, und jeder arbeitet auf seinem eigenen Gerät mit.","Alle anderen Module bleiben privat."],
   dh="Deine Daten bleiben bei dir", dp=["Meldest du dich mit Google an, legt ShredIt einen eigenen Ordner in deinem Google Drive an und gleicht darüber PC und Handy ab.","ShredIt sieht nur die Dateien, die es selbst angelegt hat. Deine übrigen Dateien, E-Mails und Kontakte kann es nicht lesen. Einen ShredIt-Server gibt es nicht, Werbung und Tracking auch nicht."],
-  dl="Zur Datenschutzerklärung", gh="ShredIt herunterladen", gl="Version 3.3, kostenlos. Ohne Google-Anmeldung funktioniert alles bis auf den Abgleich.",
+  dl="Zur Datenschutzerklärung", gh="ShredIt herunterladen", gl="Version 3.5, kostenlos. Ohne Google-Anmeldung funktioniert alles bis auf den Abgleich.",
   win=["Datei laden und öffnen.","Warnt Windows vor einem unbekannten Herausgeber, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. ShredIt ist noch nicht signiert.","Ist Smart App Control eingeschaltet, blockiert Windows die Installation ganz."],
   mac=["Passende Datei laden. Welchen Chip dein Mac hat, steht im Apfel-Menü unter „Über diesen Mac“.","Datei öffnen und ShredIt in den Ordner „Programme“ ziehen.","Beim ersten Start blockiert macOS das Programm, weil es nicht von Apple beglaubigt ist. Öffne die Systemeinstellungen, dann „Datenschutz & Sicherheit“, und klick unten auf „Dennoch öffnen“."],
   andr=["Datei auf dem Handy laden und öffnen.","Beim ersten Mal erlaubst du deinem Browser, Apps zu installieren.","Lange auf den Startbildschirm drücken und die ShredIt-Widgets hinzufügen."],
@@ -99,7 +99,7 @@ T = {
         ("lyrics","Lyrics Sheet","Lyrics and ideas as a list or tiles, sorted into areas and with colours.")],
   bh="For you and the band", bp=["The whole band sees what is in Band Rehearsal. You invite members by e-mail, and everyone works on their own device.","All other modules stay private."],
   dh="Your data stays with you", dp=["When you sign in with Google, ShredIt creates its own folder in your Google Drive and uses it to sync your PC and phone.","ShredIt only sees the files it has created itself. It cannot read your other files, e-mails or contacts. There is no ShredIt server, and there are no ads and no tracking."],
-  dl="Read the privacy policy", gh="Download ShredIt", gl="Version 3.3, free of charge. Without signing in to Google, everything works except syncing.",
+  dl="Read the privacy policy", gh="Download ShredIt", gl="Version 3.5, free of charge. Without signing in to Google, everything works except syncing.",
   win=["Download the file and open it.","If Windows warns about an unknown publisher, choose “More info” and then “Run anyway”. ShredIt is not signed yet.","If Smart App Control is on, Windows blocks the installation completely."],
   mac=["Download the right file. The Apple menu shows which chip your Mac has, under “About This Mac”.","Open the file and drag ShredIt into the “Applications” folder.","The first time, macOS blocks the app because Apple has not notarised it. Open System Settings, then “Privacy & Security”, and click “Open Anyway” at the bottom."],
   andr=["Download the file on your phone and open it.","The first time, allow your browser to install apps.","Press and hold the home screen to add the ShredIt widgets."],
@@ -183,7 +183,7 @@ def seite(l, k, titel, inhalt):
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titel}</title><meta name="description" content="{t['besch']}"><meta name="theme-color" content="#0b0f12">
 <link rel="icon" href="b/icon.png"><link rel="alternate" hreflang="{o}" href="{NAMEN[o][k]}"><link rel="stylesheet" href="stil.css"></head><body>
-<header><div class="w"><a class="logo" href="{home}"><img src="b/logo-dunkel.svg" alt="">Shred<b style="margin-left:-10px">It</b></a>
+<header><div class="w"><a class="logo" href="{home}"><img src="b/logo.png" alt="">Shred<b style="margin-left:-10px">It</b></a>
 <nav><a class="hide" href="{home}#module">{t['mod']}</a><a class="hide" href="{home}#download">{t['hol']}</a><a href="{ds}">{t['ds']}</a><a href="{NAMEN[o][k]}" lang="{o}">{t['andere']}</a></nav></div></header>
 <main class="w{' text' if k else ''}">{inhalt}</main>
 <footer><div class="w"><span>{t['fuss']}</span><nav><a href="{ds}">{t['ds']}</a><a href="{NAMEN[o][k]}" lang="{o}">{t['andere']}</a></nav></div></footer></body></html>
