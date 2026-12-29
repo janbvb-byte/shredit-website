@@ -3,7 +3,7 @@ import html, os, sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 NAME = os.environ.get("NAME", "Jan van Berlekom")
 MAIL = os.environ.get("MAIL", "Winterherz@gmx.at")
-STAND = {"de": "25. Dezember 2026", "en": "25 December 2026"}
+STAND = {"de": "29. Dezember 2026", "en": "29 December 2026"}
 NAMEN = {"de": ("index.html", "datenschutz.html"), "en": ("en.html", "privacy.html")}
 
 CSS = """
@@ -80,8 +80,8 @@ T = {
         ("band","Band Rehearsal","Die gemeinsame Tabelle der Band: Wer kümmert sich worum, bis wann, und wie ist der Stand?"),
         ("lyrics","Lyrics Sheet","Songtexte und Ideen als Liste oder Kacheln, in Bereichen sortiert und mit Farben.")],
   bh="Für dich und die Band", bp=["Was in Band Rehearsal steht, sieht die ganze Band. Du lädst Mitglieder per E-Mail ein, und jeder arbeitet auf seinem eigenen Gerät mit.","Alle anderen Module bleiben privat."],
-  dh="Deine Daten bleiben bei dir", dp=["Meldest du dich mit Google an, legt ShredIt einen eigenen Ordner in deinem Google Drive an und gleicht darüber PC und Handy ab.","ShredIt sieht nur die Dateien, die es selbst angelegt hat. Deine übrigen Dateien, E-Mails und Kontakte kann es nicht lesen. Einen ShredIt-Server gibt es nicht, Werbung und Tracking auch nicht."],
-  dl="Zur Datenschutzerklärung", gh="ShredIt herunterladen", gl="Version 3.6, kostenlos. Ohne Google-Anmeldung funktioniert alles bis auf den Abgleich.",
+  dh="Deine Daten bleiben bei dir", dp=["Meldest du dich mit Google an, legt ShredIt einen eigenen Ordner in deinem Google Drive an und gleicht darüber PC und Handy ab.","ShredIt sieht nur die Dateien, die es selbst angelegt hat. Deine übrigen Dateien, E-Mails und Kontakte kann es nicht lesen. Werbung und Tracking gibt es nicht. Nur wer jemanden zum Merch-Stand einlädt, nutzt dafür einen Webspace, auf dem alles verschlüsselt liegt."],
+  dl="Zur Datenschutzerklärung", gh="ShredIt herunterladen", gl="Version 3.8, kostenlos. Ohne Google-Anmeldung funktioniert alles bis auf den Abgleich.",
   win=["Datei laden und öffnen.","Warnt Windows vor einem unbekannten Herausgeber, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. ShredIt ist noch nicht signiert.","Ist Smart App Control eingeschaltet, blockiert Windows die Installation ganz."],
   mac=["Passende Datei laden. Welchen Chip dein Mac hat, steht im Apfel-Menü unter „Über diesen Mac“.","Datei öffnen und ShredIt in den Ordner „Programme“ ziehen.","Beim ersten Start blockiert macOS das Programm, weil es nicht von Apple beglaubigt ist. Öffne die Systemeinstellungen, dann „Datenschutz & Sicherheit“, und klick unten auf „Dennoch öffnen“."],
   andr=["Datei auf dem Handy laden und öffnen.","Beim ersten Mal erlaubst du deinem Browser, Apps zu installieren.","Lange auf den Startbildschirm drücken und die ShredIt-Widgets hinzufügen."],
@@ -98,8 +98,8 @@ T = {
         ("band","Band Rehearsal","The band's shared table: who takes care of what, by when, and how is it going?"),
         ("lyrics","Lyrics Sheet","Lyrics and ideas as a list or tiles, sorted into areas and with colours.")],
   bh="For you and the band", bp=["The whole band sees what is in Band Rehearsal. You invite members by e-mail, and everyone works on their own device.","All other modules stay private."],
-  dh="Your data stays with you", dp=["When you sign in with Google, ShredIt creates its own folder in your Google Drive and uses it to sync your PC and phone.","ShredIt only sees the files it has created itself. It cannot read your other files, e-mails or contacts. There is no ShredIt server, and there are no ads and no tracking."],
-  dl="Read the privacy policy", gh="Download ShredIt", gl="Version 3.6, free of charge. Without signing in to Google, everything works except syncing.",
+  dh="Your data stays with you", dp=["When you sign in with Google, ShredIt creates its own folder in your Google Drive and uses it to sync your PC and phone.","ShredIt only sees the files it has created itself. It cannot read your other files, e-mails or contacts. There are no ads and no tracking. Only if you invite someone to the merch table does ShredIt use a web space, where everything is stored encrypted."],
+  dl="Read the privacy policy", gh="Download ShredIt", gl="Version 3.8, free of charge. Without signing in to Google, everything works except syncing.",
   win=["Download the file and open it.","If Windows warns about an unknown publisher, choose “More info” and then “Run anyway”. ShredIt is not signed yet.","If Smart App Control is on, Windows blocks the installation completely."],
   mac=["Download the right file. The Apple menu shows which chip your Mac has, under “About This Mac”.","Open the file and drag ShredIt into the “Applications” folder.","The first time, macOS blocks the app because Apple has not notarised it. Open System Settings, then “Privacy & Security”, and click “Open Anyway” at the bottom."],
   andr=["Download the file on your phone and open it.","The first time, allow your browser to install apps.","Press and hold the home screen to add the ShredIt widgets."],
@@ -112,11 +112,11 @@ def policy(l, ort):
     link = f'<a href="mailto:{m}">{m}</a>' if "@" in m else m
     if l == "de": return f"""
 <h1>Datenschutzerklärung</h1>
-<p class="kurz">ShredIt speichert deine Daten auf deinen Geräten und, wenn du das willst, in deinem eigenen Google Drive. Der Entwickler bekommt davon nichts zu sehen.</p>
+<p class="kurz">ShredIt speichert deine Daten auf deinen Geräten und, wenn du das willst, in deinem eigenen Google Drive. Lädst du jemanden zum Merch-Stand ein, liegt dieser Teil verschlüsselt auf einem Webspace. Der Entwickler kann nichts davon lesen.</p>
 <p>Stand: {STAND[l]}. Diese Erklärung gilt für die ShredIt-Programme für Windows, Mac und Android und für diese Website.</p>
 <h2>Verantwortlich</h2><p>{n}, {link}</p>
 <h2>Was ShredIt auf deinem Gerät speichert</h2>
-<p>Alles, was du eingibst: Aufgaben, Listen, Notizen, Bilder, Links, angehängte E-Mails, die Personen deiner Band mit Name und E-Mail-Adresse sowie deine Einstellungen. Erinnerungen erzeugt das Gerät selbst. ShredIt enthält keine Werbung, keine Analyse-Dienste und kein Tracking und schickt nichts an den Entwickler.</p>
+<p>Alles, was du eingibst: Aufgaben, Listen, Notizen, Bilder, Links, angehängte E-Mails, die Personen deiner Band mit Name und E-Mail-Adresse sowie deine Einstellungen. Erinnerungen erzeugt das Gerät selbst. ShredIt enthält keine Werbung, keine Analyse-Dienste und kein Tracking und schickt deine Eingaben nicht an den Entwickler.</p>
 <h2>Zugriff auf dein Google-Konto</h2>
 <p>Die Anmeldung mit Google ist freiwillig. Sie dient nur dazu, deine Geräte und deine Band abzugleichen. ShredIt fragt dafür genau eine Berechtigung an (<code>drive.file</code>) und nutzt damit Folgendes:</p>
 <ul>
@@ -129,6 +129,9 @@ def policy(l, ort):
 <p>ShredIt verwendet Daten aus Google-Diensten nur für die hier beschriebenen Funktionen. Sie werden nicht verkauft, nicht für Werbung genutzt, nicht zum Trainieren von KI-Modellen verwendet und nicht an andere weitergegeben, außer an die Bandmitglieder, die du selbst einlädst. Die Nutzung und Weitergabe von Informationen aus Google-APIs hält sich an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).</p>
 <h2>Gemeinsame Banddaten</h2>
 <p>Was in Band Rehearsal steht, auch die Namen und E-Mail-Adressen der eingetragenen Personen, sehen alle, mit denen der Band-Ordner geteilt ist. Die Einladung verschickt Google per E-Mail. Trag bitte nur Personen ein, die damit einverstanden sind. Private Module landen nie im Band-Ordner.</p>
+<h2>Merch-Stand bei Konzerten</h2>
+<p>Lädst du jemanden ein, der bei Konzerten deinen Merch verkauft, gleicht ShredIt den Stand zwischen euren Geräten über den Webspace der Band waldgefluester.com ab, der bei Strato liegt. Übertragen werden die Konzerte dieser Person mit Artikeln, Preisen, Verkäufen und Anteil sowie ihr Name. Die Daten werden auf dem Gerät verschlüsselt. Der Schlüssel steckt nur im Link der Einladung, auf dem Webspace sind die Inhalte nicht lesbar. Bestellungen, Adressen, Lager und Kassen werden dort nicht gespeichert.</p>
+<p>Beim Abgleich erhält der Webspace wie bei jedem Aufruf die IP-Adresse des Geräts. Die Adresse des Webspace fragt ShredIt bei dieser Website ab. Was 400 Tage niemand benutzt hat, wird automatisch gelöscht. Auf Wunsch löscht der Verantwortliche die Daten früher. Wer den Link kennt, kann den Stand sehen und mitverkaufen, gib ihn deshalb nur der eingeladenen Person. Ohne Einladung wird der Webspace nicht genutzt.</p>
 <h2>Links in Notizen</h2>
 <p>Fügst du einen Link ein, fragt dein Gerät den Titel direkt bei der verlinkten Seite ab, bei YouTube-Links bei YouTube. Der Betreiber der Seite erhält dabei wie bei jedem Aufruf deine IP-Adresse und die eingestellte Sprache. Angaben zu dir oder deinen Notizen werden nicht mitgeschickt.</p>
 <h2>Löschen und Zugriff entziehen</h2>
@@ -140,15 +143,15 @@ def policy(l, ort):
 <h2>Diese Website</h2>
 <p>Die Website setzt keine Cookies, lädt nichts von fremden Servern und wertet keine Besuche aus. Der Anbieter, bei dem sie liegt, kann technische Zugriffsdaten wie die IP-Adresse kurzzeitig protokollieren, um den Betrieb zu sichern (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <h2>Deine Rechte</h2>
-<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch und kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Weil deine ShredIt-Daten nur bei dir liegen, kannst du sie selbst einsehen, ändern und löschen. Schreib bei Fragen an {link}.</p>
+<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch und kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Weil deine ShredIt-Daten auf deinen Geräten und in deinem Google Drive liegen, kannst du sie selbst einsehen, ändern und löschen. Schreib bei Fragen an {link}.</p>
 <h2>Änderungen</h2><p>Ändert sich, wie ShredIt mit Daten umgeht, wird diese Seite vorher angepasst. Das Datum oben zeigt den Stand.</p>"""
     return f"""
 <h1>Privacy policy</h1>
-<p class="kurz">ShredIt stores your data on your devices and, if you want, in your own Google Drive. The developer never gets to see it.</p>
+<p class="kurz">ShredIt stores your data on your devices and, if you want, in your own Google Drive. If you invite someone to the merch table, that part is stored encrypted on a web space. The developer cannot read any of it.</p>
 <p>Last updated: {STAND[l]}. This policy applies to the ShredIt apps for Windows, Mac and Android and to this website.</p>
 <h2>Who is responsible</h2><p>{n}, {link}</p>
 <h2>What ShredIt stores on your device</h2>
-<p>Everything you enter: tasks, lists, notes, pictures, links, attached e-mails, the people in your band with name and e-mail address, and your settings. Reminders are created by the device itself. ShredIt contains no ads, no analytics and no tracking, and sends nothing to the developer.</p>
+<p>Everything you enter: tasks, lists, notes, pictures, links, attached e-mails, the people in your band with name and e-mail address, and your settings. Reminders are created by the device itself. ShredIt contains no ads, no analytics and no tracking, and does not send your entries to the developer.</p>
 <h2>Access to your Google Account</h2>
 <p>Signing in with Google is optional. It is only used to sync your devices and your band. ShredIt requests exactly one permission (<code>drive.file</code>) and uses it as follows:</p>
 <ul>
@@ -161,6 +164,9 @@ def policy(l, ort):
 <p>ShredIt uses data from Google services only for the features described here. It is not sold, not used for advertising, not used to train AI models and not passed on to others, except to the band members you invite yourself. ShredIt's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <h2>Shared band data</h2>
 <p>Everyone the band folder is shared with sees what is in Band Rehearsal, including the names and e-mail addresses of the people listed there. Google sends the invitation by e-mail. Please only add people who agree to this. Private modules never end up in the band folder.</p>
+<h2>Merch table at gigs</h2>
+<p>If you invite someone to sell your merch at gigs, ShredIt syncs the table between your devices through the web space of the band waldgefluester.com, hosted by Strato. What is transferred are this person's gigs with items, prices, sales and share, and their name. The data is encrypted on the device. The key is only in the invitation link, so the contents cannot be read on the web space. Orders, addresses, stock and tills are not stored there.</p>
+<p>As with any visit, the web space receives the IP address of the device when syncing. ShredIt asks this website for the address of the web space. Data nobody has used for 400 days is deleted automatically. On request, the person responsible deletes it earlier. Anyone who has the link can see the table and sell, so only give it to the person you invite. Without an invitation, the web space is not used.</p>
 <h2>Links in notes</h2>
 <p>When you paste a link, your device asks the linked page directly for its title, or YouTube for YouTube links. As with any visit, the operator of that page receives your IP address and the language you have set. Nothing about you or your notes is sent along.</p>
 <h2>Deleting data and revoking access</h2>
@@ -172,7 +178,7 @@ def policy(l, ort):
 <h2>This website</h2>
 <p>The website sets no cookies, loads nothing from other servers and does not analyse visits. The provider that hosts it may briefly log technical access data such as the IP address to keep the service running (Art. 6(1)(f) GDPR).</p>
 <h2>Your rights</h2>
-<p>Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and objection, and you can lodge a complaint with a data protection authority. Because your ShredIt data is stored only with you, you can view, change and delete it yourself. If you have questions, write to {link}.</p>
+<p>Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and objection, and you can lodge a complaint with a data protection authority. Because your ShredIt data is on your devices and in your Google Drive, you can view, change and delete it yourself. If you have questions, write to {link}.</p>
 <h2>Changes</h2><p>If the way ShredIt handles data changes, this page is updated first. The date above shows the current version.</p>"""
 
 def seite(l, k, titel, inhalt):
