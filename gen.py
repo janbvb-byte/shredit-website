@@ -143,7 +143,7 @@ def policy(l, ort):
 <li>Den Zugriff auf dein Google-Konto entziehst du jederzeit unter <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
 </ul>
 <h2>Updates</h2>
-<p>ShredIt fragt höchstens einmal in der Stunde bei dieser Website nach, ob es eine neue Version gibt, auf dem Handy auch im Hintergrund. Installierst du das Update, lädt dein Gerät die Datei von hier. Übertragen wird dabei wie bei jedem Aufruf deine IP-Adresse, aber nichts über dich, deine Daten oder dein Gerät.</p>
+<p>ShredIt fragt höchstens einmal in der Stunde bei dieser Website nach, ob es eine neue Version gibt, auf dem Handy auch im Hintergrund. Installierst du das Update, lädt dein Gerät die Datei von hier. Übertragen wird dabei wie bei jedem Aufruf deine IP-Adresse, aber nichts über dich oder deine Daten.</p>
 <h2>Diese Website</h2>
 <p>Die Website setzt keine Cookies, lädt nichts von fremden Servern und wertet keine Besuche aus. Der Anbieter, bei dem sie liegt, kann technische Zugriffsdaten wie die IP-Adresse kurzzeitig protokollieren, um den Betrieb zu sichern (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <h2>Deine Rechte</h2>
@@ -182,7 +182,7 @@ def policy(l, ort):
 <li>You can revoke access to your Google Account at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
 </ul>
 <h2>Updates</h2>
-<p>At most once an hour, ShredIt asks this website whether there is a new version, on the phone also in the background. If you install the update, your device downloads the file from here. As with any visit, your IP address is transmitted, but nothing about you, your data or your device.</p>
+<p>At most once an hour, ShredIt asks this website whether there is a new version, on the phone also in the background. If you install the update, your device downloads the file from here. As with any visit, your IP address is transmitted, but nothing about you or your data.</p>
 <h2>This website</h2>
 <p>The website sets no cookies, loads nothing from other servers and does not analyse visits. The provider that hosts it may briefly log technical access data such as the IP address to keep the service running (Art. 6(1)(f) GDPR).</p>
 <h2>Your rights</h2>
