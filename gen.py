@@ -3,7 +3,7 @@ import html, os, sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 NAME = os.environ.get("NAME", "Jan van Berlekom")
 MAIL = os.environ.get("MAIL", "Winterherz@gmx.at")
-STAND = {"de": "29. Dezember 2026", "en": "29 December 2026"}
+STAND = {"de": "30. Dezember 2026", "en": "30 December 2026"}
 NAMEN = {"de": ("index.html", "datenschutz.html"), "en": ("en.html", "privacy.html")}
 
 CSS = """
@@ -142,6 +142,8 @@ def policy(l, ort):
 <li>Endgültig entfernst du alles, indem du in Google Drive die Ordner „Shredit“ und „Shredit Band“ löschst und den Papierkorb leerst. Auf dem Handy löscht das Deinstallieren die Daten. Unter Windows lösch nach dem Deinstallieren zusätzlich den Ordner <code>%LOCALAPPDATA%\\{ort}</code>. Auf dem Mac schalte in den Einstellungen von ShredIt den Start beim Anmelden aus, leg ShredIt in den Papierkorb und lösch den Ordner <code>~/Library/Application Support/ShredIt</code>.</li>
 <li>Den Zugriff auf dein Google-Konto entziehst du jederzeit unter <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
 </ul>
+<h2>Updates</h2>
+<p>ShredIt fragt höchstens einmal in der Stunde bei dieser Website nach, ob es eine neue Version gibt, auf dem Handy auch im Hintergrund. Installierst du das Update, lädt dein Gerät die Datei von hier. Übertragen wird dabei wie bei jedem Aufruf deine IP-Adresse, aber nichts über dich, deine Daten oder dein Gerät.</p>
 <h2>Diese Website</h2>
 <p>Die Website setzt keine Cookies, lädt nichts von fremden Servern und wertet keine Besuche aus. Der Anbieter, bei dem sie liegt, kann technische Zugriffsdaten wie die IP-Adresse kurzzeitig protokollieren, um den Betrieb zu sichern (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <h2>Deine Rechte</h2>
@@ -179,6 +181,8 @@ def policy(l, ort):
 <li>To remove everything for good, delete the folders “Shredit” and “Shredit Band” in Google Drive and empty the bin. On the phone, uninstalling deletes the data. On Windows, also delete the folder <code>%LOCALAPPDATA%\\{ort}</code> after uninstalling. On a Mac, turn off starting at login in the ShredIt settings, move ShredIt to the bin and delete the folder <code>~/Library/Application Support/ShredIt</code>.</li>
 <li>You can revoke access to your Google Account at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
 </ul>
+<h2>Updates</h2>
+<p>At most once an hour, ShredIt asks this website whether there is a new version, on the phone also in the background. If you install the update, your device downloads the file from here. As with any visit, your IP address is transmitted, but nothing about you, your data or your device.</p>
 <h2>This website</h2>
 <p>The website sets no cookies, loads nothing from other servers and does not analyse visits. The provider that hosts it may briefly log technical access data such as the IP address to keep the service running (Art. 6(1)(f) GDPR).</p>
 <h2>Your rights</h2>
