@@ -1,0 +1,26 @@
+{
+  "version": "3.11",
+  "build": 84,
+  "files": {
+    "windows": {
+      "name": "ShredIt-Windows.exe",
+      "size": 87382528,
+      "sha256": "0d7252b211ed82678b7d90c10bd6c99163ea0dc524d3cb0609e0b91bf06a2e26"
+    },
+    "android": {
+      "name": "ShredIt-Android.apk",
+      "size": 16240332,
+      "sha256": "29bdd5eb4bdfab43c8461dbac0409e20d719f65c1063cb04985b19a2469cc39b"
+    },
+    "mac-apple": {
+      "name": "ShredIt-Mac-Apple.dmg",
+      "size": 88960582,
+      "sha256": "447767c68c259638b134a3e8a9388874096987ad403bec0ca1aff87c1c1d70a7"
+    },
+    "mac-intel": {
+      "name": "ShredIt-Mac-Intel.dmg",
+      "size": 91014977,
+      "sha256": "8b894dce397c9ada2f960ef1849d2b7cfa4810c4df3e58d13b9d577a5635e93a"
+    }
+  }
+}
