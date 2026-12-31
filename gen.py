@@ -1,9 +1,16 @@
 """Baut die vier Seiten der Website."""
-import html, os, sys
+import html, json, os, sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 NAME = os.environ.get("NAME", "Jan van Berlekom")
 MAIL = os.environ.get("MAIL", "Winterherz@gmx.at")
-STAND = {"de": "30. Dezember 2026", "en": "30 December 2026"}
+STAND = {"de": "31. Dezember 2026", "en": "31 December 2026"}
+
+# updates.json kommt mit jedem Release von selbst, die Programme hängen dann an einem Release dieses Repositorys.
+# Solange es sie noch nicht gibt, liegen sie wie früher in download/.
+NEU = os.path.exists(os.path.join(HIER, "updates.json"))
+VERSION = json.load(open(os.path.join(HIER, "updates.json" if NEU else "version.json"), encoding="utf-8"))["version"]
+LADEN = f"https://github.com/janbvb-byte/shredit-website/releases/download/v{VERSION}/" if NEU else "download/"
+
 NAMEN = {"de": ("index.html", "datenschutz.html"), "en": ("en.html", "privacy.html")}
 
 CSS = """
@@ -81,7 +88,7 @@ T = {
         ("lyrics","Lyrics Sheet","Songtexte und Ideen als Liste oder Kacheln, in Bereichen sortiert und mit Farben.")],
   bh="Für dich und die Band", bp=["Was in Band Rehearsal steht, sieht die ganze Band. Du lädst Mitglieder per E-Mail ein, und jeder arbeitet auf seinem eigenen Gerät mit.","Alle anderen Module bleiben privat."],
   dh="Deine Daten bleiben bei dir", dp=["Meldest du dich mit Google an, legt ShredIt einen eigenen Ordner in deinem Google Drive an und gleicht darüber PC und Handy ab.","ShredIt sieht nur die Dateien, die es selbst angelegt hat. Deine übrigen Dateien, E-Mails und Kontakte kann es nicht lesen. Werbung und Tracking gibt es nicht. Nur wer jemanden zum Merch-Stand einlädt, nutzt dafür einen Webspace, auf dem alles verschlüsselt liegt."],
-  dl="Zur Datenschutzerklärung", gh="ShredIt herunterladen", gl="Version 3.12, kostenlos. Ohne Google-Anmeldung funktioniert alles bis auf den Abgleich.",
+  dl="Zur Datenschutzerklärung", gh="ShredIt herunterladen", gl=f"Version {VERSION}, kostenlos. Ohne Google-Anmeldung funktioniert alles bis auf den Abgleich.",
   win=["Datei laden und öffnen.","Warnt Windows vor einem unbekannten Herausgeber, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. ShredIt ist noch nicht signiert.","Ist Smart App Control eingeschaltet, blockiert Windows die Installation ganz."],
   mac=["Passende Datei laden. Welchen Chip dein Mac hat, steht im Apfel-Menü unter „Über diesen Mac“.","Datei öffnen und ShredIt in den Ordner „Programme“ ziehen.","Beim ersten Start blockiert macOS das Programm, weil es nicht von Apple beglaubigt ist. Öffne die Systemeinstellungen, dann „Datenschutz & Sicherheit“, und klick unten auf „Dennoch öffnen“."],
   andr=["Datei auf dem Handy laden und öffnen.","Beim ersten Mal erlaubst du deinem Browser, Apps zu installieren.","Lange auf den Startbildschirm drücken und die ShredIt-Widgets hinzufügen."],
@@ -99,7 +106,7 @@ T = {
         ("lyrics","Lyrics Sheet","Lyrics and ideas as a list or tiles, sorted into areas and with colours.")],
   bh="For you and the band", bp=["The whole band sees what is in Band Rehearsal. You invite members by e-mail, and everyone works on their own device.","All other modules stay private."],
   dh="Your data stays with you", dp=["When you sign in with Google, ShredIt creates its own folder in your Google Drive and uses it to sync your PC and phone.","ShredIt only sees the files it has created itself. It cannot read your other files, e-mails or contacts. There are no ads and no tracking. Only if you invite someone to the merch table does ShredIt use a web space, where everything is stored encrypted."],
-  dl="Read the privacy policy", gh="Download ShredIt", gl="Version 3.12, free of charge. Without signing in to Google, everything works except syncing.",
+  dl="Read the privacy policy", gh="Download ShredIt", gl=f"Version {VERSION}, free of charge. Without signing in to Google, everything works except syncing.",
   win=["Download the file and open it.","If Windows warns about an unknown publisher, choose “More info” and then “Run anyway”. ShredIt is not signed yet.","If Smart App Control is on, Windows blocks the installation completely."],
   mac=["Download the right file. The Apple menu shows which chip your Mac has, under “About This Mac”.","Open the file and drag ShredIt into the “Applications” folder.","The first time, macOS blocks the app because Apple has not notarised it. Open System Settings, then “Privacy & Security”, and click “Open Anyway” at the bottom."],
   andr=["Download the file on your phone and open it.","The first time, allow your browser to install apps.","Press and hold the home screen to add the ShredIt widgets."],
@@ -143,9 +150,9 @@ def policy(l, ort):
 <li>Den Zugriff auf dein Google-Konto entziehst du jederzeit unter <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
 </ul>
 <h2>Updates</h2>
-<p>ShredIt fragt höchstens einmal in der Stunde bei dieser Website nach, ob es eine neue Version gibt, auf dem Handy auch im Hintergrund. Installierst du das Update, lädt dein Gerät die Datei von hier. Übertragen wird dabei wie bei jedem Aufruf deine IP-Adresse, aber nichts über dich oder deine Daten.</p>
+<p>ShredIt fragt höchstens einmal in der Stunde bei dieser Website nach, ob es eine neue Version gibt, auf dem Handy auch im Hintergrund. Installierst du das Update, lädt dein Gerät die Datei von GitHub, wo auch diese Website liegt. Übertragen wird dabei wie bei jedem Aufruf deine IP-Adresse, aber nichts über dich oder deine Daten.</p>
 <h2>Diese Website</h2>
-<p>Die Website setzt keine Cookies, lädt nichts von fremden Servern und wertet keine Besuche aus. Der Anbieter, bei dem sie liegt, kann technische Zugriffsdaten wie die IP-Adresse kurzzeitig protokollieren, um den Betrieb zu sichern (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<p>Die Website setzt keine Cookies, lädt nichts von fremden Servern und wertet keine Besuche aus. Sie liegt bei GitHub, und auch die Downloads kommen von dort. GitHub kann technische Zugriffsdaten wie die IP-Adresse kurzzeitig protokollieren, um den Betrieb zu sichern (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <h2>Deine Rechte</h2>
 <p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch und kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Weil deine ShredIt-Daten auf deinen Geräten und in deinem Google Drive liegen, kannst du sie selbst einsehen, ändern und löschen. Schreib bei Fragen an {link}.</p>
 <h2>Änderungen</h2><p>Ändert sich, wie ShredIt mit Daten umgeht, wird diese Seite vorher angepasst. Das Datum oben zeigt den Stand.</p>"""
@@ -182,9 +189,9 @@ def policy(l, ort):
 <li>You can revoke access to your Google Account at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
 </ul>
 <h2>Updates</h2>
-<p>At most once an hour, ShredIt asks this website whether there is a new version, on the phone also in the background. If you install the update, your device downloads the file from here. As with any visit, your IP address is transmitted, but nothing about you or your data.</p>
+<p>At most once an hour, ShredIt asks this website whether there is a new version, on the phone also in the background. If you install the update, your device downloads the file from GitHub, which also hosts this website. As with any visit, your IP address is transmitted, but nothing about you or your data.</p>
 <h2>This website</h2>
-<p>The website sets no cookies, loads nothing from other servers and does not analyse visits. The provider that hosts it may briefly log technical access data such as the IP address to keep the service running (Art. 6(1)(f) GDPR).</p>
+<p>The website sets no cookies, loads nothing from other servers and does not analyse visits. It is hosted by GitHub, and the downloads come from there as well. GitHub may briefly log technical access data such as the IP address to keep the service running (Art. 6(1)(f) GDPR).</p>
 <h2>Your rights</h2>
 <p>Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and objection, and you can lodge a complaint with a data protection authority. Because your ShredIt data is on your devices and in your Google Drive, you can view, change and delete it yourself. If you have questions, write to {link}.</p>
 <h2>Changes</h2><p>If the way ShredIt handles data changes, this page is updated first. The date above shows the current version.</p>"""
@@ -214,9 +221,9 @@ def start(l):
 <section class="duo"><div><h2>{t['bh']}</h2>{ps(t['bp'])}</div><img src="i/pc-band-{l}.webp" width="2000" height="1265" loading="lazy" alt="{t['alt3']}"></section>
 <section><h2>{t['dh']}</h2>{''.join(f'<p class="lead">{x}</p>' for x in t['dp'])}<p class="lead"><a href="{ds}">{t['dl']}</a></p></section>
 <section id="download"><h2>{t['gh']}</h2><p class="lead">{t['gl']}</p><div class="get">
-<div><h3>Windows</h3><ol>{li(t['win'])}</ol><div class="to"><a class="btn" href="download/ShredIt-Windows.exe" download>{t['bw']}</a></div></div>
-<div><h3>Mac</h3><ol>{li(t['mac'])}</ol><div class="to"><a class="btn" href="download/ShredIt-Mac-Apple.dmg" download>{t['bm'][0]}</a><a class="btn" href="download/ShredIt-Mac-Intel.dmg" download>{t['bm'][1]}</a></div></div>
-<div><h3>Android</h3><ol>{li(t['andr'])}</ol><div class="to"><a class="btn" href="download/ShredIt-Android.apk" download>{t['ba']}</a></div></div></div></section>"""
+<div><h3>Windows</h3><ol>{li(t['win'])}</ol><div class="to"><a class="btn" href="{LADEN}ShredIt-Windows.exe" download>{t['bw']}</a></div></div>
+<div><h3>Mac</h3><ol>{li(t['mac'])}</ol><div class="to"><a class="btn" href="{LADEN}ShredIt-Mac-Apple.dmg" download>{t['bm'][0]}</a><a class="btn" href="{LADEN}ShredIt-Mac-Intel.dmg" download>{t['bm'][1]}</a></div></div>
+<div><h3>Android</h3><ol>{li(t['andr'])}</ol><div class="to"><a class="btn" href="{LADEN}ShredIt-Android.apk" download>{t['ba']}</a></div></div></div></section>"""
 
 ORT = "ShredIt-Daten"
 os.chdir(HIER); open("stil.css","w").write(CSS)
