@@ -1,27 +1,27 @@
 {
-  "version": "3.14",
-  "build": 115,
+  "version": "3.15",
+  "build": 122,
   "files": {
     "windows": {
       "name": "ShredIt-Windows.exe",
-      "size": 87493120,
-      "sha256": "974100f71691c25a64fac64e83d1d257cc394bd99f8850fa844c05a0c9269541"
+      "size": 87611904,
+      "sha256": "6afc9cccf68d7484c1c8fa09314a47f0a7d8ca90d44c29d7810ea6ac1517cbd2"
     },
     "android": {
       "name": "ShredIt-Android.apk",
-      "size": 16376199,
-      "sha256": "ccbb151642484fbc0f108e908c7df07f1dbbc9af4784ce61520dec7a4bbd7931"
+      "size": 16408967,
+      "sha256": "47b361ccdc989067c6b456d2d1b09a4741bbd23b70ab909123ef955941690593"
     },
     "mac-apple": {
       "name": "ShredIt-Mac-Apple.dmg",
-      "size": 88986123,
-      "sha256": "ca68b1b1c71435390c223bb23b0877ea47a3692f5e909924b4bd9507d5085c17"
+      "size": 89121233,
+      "sha256": "ebe430f43595a2852279ac257c640b567648ea333981afc74975492c9c6e2282"
     },
     "mac-intel": {
       "name": "ShredIt-Mac-Intel.dmg",
-      "size": 91124676,
-      "sha256": "ff4e939d17cc6b189e96800cfe3065ce58b92d142c785a21ecc9827f53a0e2fd"
+      "size": 91189412,
+      "sha256": "fda7c4dba53b6e020a386bbc7e5b7159db89ba405c6da06239db56efb94e8af7"
     }
   },
-  "signature": "MEUCIQCgFVH0qKnawc3aj8yFiIuZkU/7T+krs8gRpVdy5wYA7wIgLGd262zQPiyWezmqdk0S37o2CIrGfoHQ+oAi3zrRtxo="
+  "signature": "MEYCIQDE3STqcPrbQwH0QEqfngV9uGWAuL/wqAUex1idAulGlwIhAN/s5h2cvfaky9e+SmhdCDmz7YHVlkowxnBbRP+DAZR/"
 }
