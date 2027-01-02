@@ -3,7 +3,7 @@ import html, json, os, sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 NAME = os.environ.get("NAME", "Jan van Berlekom")
 MAIL = os.environ.get("MAIL", "Winterherz@gmx.at")
-STAND = {"de": "1. Januar 2027", "en": "1 January 2027"}
+STAND = {"de": "2. Januar 2027", "en": "2 January 2027"}
 
 # updates.json kommt mit jedem Release von selbst, die Programme hängen dann an einem Release dieses Repositorys.
 # Solange es sie noch nicht gibt, liegen sie wie früher in download/.
@@ -142,7 +142,7 @@ def policy(l, ort):
 <h2>Produktbilder aus dem Shop</h2>
 <p>Trägst du im Modul Merch die Adresse deines Shops bei Big Cartel ein, lädt dein Gerät die öffentliche Produktliste und die Bilder direkt von dort. Das passiert, wenn du das Fenster „Produktbilder“ öffnest oder dort etwas auswählst. Big Cartel erhält dabei wie bei jedem Aufruf deine IP-Adresse. Bestellungen, Bestand oder Angaben zu dir werden nicht mitgeschickt. Die Bilder liegen danach auf deinem Gerät und, wenn du angemeldet bist, in deinem Google Drive. Ohne Shop-Adresse wird nichts abgerufen.</p>
 <h2>Claude verbinden</h2>
-<p>Verbindest du Claude, den KI-Assistenten von Anthropic, mit ShredIt, liegt eine Kopie deiner Listen, Riffs, Shreds und Notizen verschlüsselt auf dem Webspace der Band waldgefluester.com, der bei Strato liegt. Dort warten auch die Änderungen von Claude, bis eines deiner Geräte sie abholt. Nicht dabei sind Band Rehearsal, Merch, Live, Bilder, Anhänge und Tasks, die aus E‑Mails oder aus einer Band stammen.</p>
+<p>Verbindest du Claude, den KI-Assistenten von Anthropic, mit ShredIt, liegt eine Kopie deiner Listen, Riffs, Shreds, Tabs und Notizen verschlüsselt auf dem Webspace der Band waldgefluester.com, der bei Strato liegt. Dort warten auch die Änderungen von Claude, bis eines deiner Geräte sie abholt. Nicht dabei sind Band Rehearsal, Merch, Live, Bilder, Anhänge, Tasks, die aus E‑Mails oder aus einer Band stammen, und wer für einen Task oder Tab verantwortlich oder daran beteiligt ist.</p>
 <p>Der Webspace speichert den Schlüssel nicht. Claude schickt ihn aber bei jeder Anfrage mit, und solange das Skript dort antwortet, kann es die Inhalte lesen. Wer das Skript ändern darf, könnte sie also mitlesen. Was Claude liest, geht an Anthropic. Dafür gilt die <a href="https://www.anthropic.com/legal/privacy">Datenschutzerklärung von Anthropic</a>.</p>
 <p>Beim Abgleich erhält der Webspace wie bei jedem Aufruf die IP-Adresse des Geräts. Gegen Missbrauch merkt er sich einen Tag lang einen Hash davon. Schaltest du die Verbindung aus, werden die Daten auf dem Webspace gelöscht, ebenso, wenn 30 Tage lang keines deiner Geräte nachfragt. Ohne diese Verbindung wird nichts davon übertragen.</p>
 <h2>Links in Notizen</h2>
@@ -185,7 +185,7 @@ def policy(l, ort):
 <h2>Product pictures from the shop</h2>
 <p>If you enter the address of your Big Cartel shop in the Merch module, your device loads the public product list and the pictures directly from there. This happens when you open the window “Product pictures” or choose something in it. As with any visit, Big Cartel receives your IP address. Orders, stock or details about you are not sent along. The pictures are then stored on your device and, if you are signed in, in your Google Drive. Without a shop address nothing is requested.</p>
 <h2>Connecting Claude</h2>
-<p>If you connect Claude, the AI assistant by Anthropic, to ShredIt, a copy of your lists, riffs, shreds and notes is stored encrypted on the web space of the band waldgefluester.com, hosted by Strato. Changes made by Claude also wait there until one of your devices collects them. Band Rehearsal, Merch, Live, pictures, attachments and tasks that come from e‑mails or from a band are not included.</p>
+<p>If you connect Claude, the AI assistant by Anthropic, to ShredIt, a copy of your lists, riffs, shreds, tabs and notes is stored encrypted on the web space of the band waldgefluester.com, hosted by Strato. Changes made by Claude also wait there until one of your devices collects them. Band Rehearsal, Merch, Live, pictures, attachments, tasks that come from e‑mails or from a band, and who is responsible for or takes part in a task or tab are not included.</p>
 <p>The web space does not store the key. However, Claude sends it with every request, and while the script there is answering, it can read the contents. Anyone who is allowed to change the script could therefore read them too. What Claude reads goes to Anthropic and is covered by <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
 <p>As with any visit, the web space receives the IP address of the device when syncing. To prevent abuse, it keeps a hash of it for one day. If you turn the connection off, the data on the web space is deleted, and also if none of your devices checks in for 30 days. Without this connection, none of this is transferred.</p>
 <h2>Links in notes</h2>
