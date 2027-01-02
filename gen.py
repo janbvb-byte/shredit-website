@@ -3,7 +3,7 @@ import html, json, os, sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 NAME = os.environ.get("NAME", "Jan van Berlekom")
 MAIL = os.environ.get("MAIL", "Winterherz@gmx.at")
-STAND = {"de": "31. Dezember 2026", "en": "31 December 2026"}
+STAND = {"de": "2. Januar 2027", "en": "2 January 2027"}
 
 # updates.json kommt mit jedem Release von selbst, die Programme hängen dann an einem Release dieses Repositorys.
 # Solange es sie noch nicht gibt, liegen sie wie früher in download/.
@@ -119,7 +119,7 @@ def policy(l, ort):
     link = f'<a href="mailto:{m}">{m}</a>' if "@" in m else m
     if l == "de": return f"""
 <h1>Datenschutzerklärung</h1>
-<p class="kurz">ShredIt speichert deine Daten auf deinen Geräten und, wenn du das willst, in deinem eigenen Google Drive. Lädst du jemanden zum Merch-Stand ein, liegt dieser Teil verschlüsselt auf einem Webspace. Der Entwickler kann nichts davon lesen.</p>
+<p class="kurz">ShredIt speichert deine Daten auf deinen Geräten und, wenn du das willst, in deinem eigenen Google Drive. Lädst du jemanden zum Merch-Stand ein, liegt dieser Teil verschlüsselt auf einem Webspace. Der Entwickler kann nichts davon lesen. Verbindest du Claude mit ShredIt, gelten zusätzlich die Hinweise unter „Claude verbinden“.</p>
 <p>Stand: {STAND[l]}. Diese Erklärung gilt für die ShredIt-Programme für Windows, Mac und Android und für diese Website.</p>
 <h2>Verantwortlich</h2><p>{n}, {link}</p>
 <h2>Was ShredIt auf deinem Gerät speichert</h2>
@@ -133,7 +133,7 @@ def policy(l, ort):
 </ul>
 <p>Der Abgleich läuft direkt zwischen deinem Gerät und Google. Für die Speicherung in Google Drive gilt die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
 <h2>Verwendung der Google-Daten</h2>
-<p>ShredIt verwendet Daten aus Google-Diensten nur für die hier beschriebenen Funktionen. Sie werden nicht verkauft, nicht für Werbung genutzt, nicht zum Trainieren von KI-Modellen verwendet und nicht an andere weitergegeben, außer an die Bandmitglieder, die du selbst einlädst. Die Nutzung und Weitergabe von Informationen aus Google-APIs hält sich an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).</p>
+<p>ShredIt verwendet Daten aus Google-Diensten nur für die hier beschriebenen Funktionen. Sie werden nicht verkauft, nicht für Werbung genutzt, nicht zum Trainieren von KI-Modellen verwendet und nicht an andere weitergegeben, außer an die Bandmitglieder, die du selbst einlädst, und an Claude, wenn du es verbindest. Die Nutzung und Weitergabe von Informationen aus Google-APIs hält sich an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).</p>
 <h2>Gemeinsame Banddaten</h2>
 <p>Was in Band Rehearsal steht, auch die Namen und E-Mail-Adressen der eingetragenen Personen, sehen alle, mit denen der Band-Ordner geteilt ist. Die Einladung verschickt Google per E-Mail. Trag bitte nur Personen ein, die damit einverstanden sind. Private Module landen nie im Band-Ordner.</p>
 <h2>Merch-Stand bei Konzerten</h2>
@@ -141,6 +141,10 @@ def policy(l, ort):
 <p>Beim Abgleich erhält der Webspace wie bei jedem Aufruf die IP-Adresse des Geräts. Die Adresse des Webspace fragt ShredIt bei dieser Website ab. Was 400 Tage niemand benutzt hat, wird automatisch gelöscht. Auf Wunsch löscht der Verantwortliche die Daten früher. Wer den Link kennt, kann den Stand sehen und mitverkaufen, gib ihn deshalb nur der eingeladenen Person. Ohne Einladung wird der Webspace nicht genutzt.</p>
 <h2>Produktbilder aus dem Shop</h2>
 <p>Trägst du im Modul Merch die Adresse deines Shops bei Big Cartel ein, lädt dein Gerät die öffentliche Produktliste und die Bilder direkt von dort. Das passiert, wenn du das Fenster „Produktbilder“ öffnest oder dort etwas auswählst. Big Cartel erhält dabei wie bei jedem Aufruf deine IP-Adresse. Bestellungen, Bestand oder Angaben zu dir werden nicht mitgeschickt. Die Bilder liegen danach auf deinem Gerät und, wenn du angemeldet bist, in deinem Google Drive. Ohne Shop-Adresse wird nichts abgerufen.</p>
+<h2>Claude verbinden</h2>
+<p>Verbindest du Claude, den KI-Assistenten von Anthropic, mit ShredIt, liegt eine Kopie deiner Listen, Riffs, Shreds, Tabs und Notizen verschlüsselt auf dem Webspace der Band waldgefluester.com, der bei Strato liegt. Dort warten auch die Änderungen von Claude, bis eines deiner Geräte sie abholt. Nicht dabei sind Band Rehearsal, Merch, Live, Bilder, Anhänge, Tasks, die aus E‑Mails oder aus einer Band stammen, und wer für einen Task oder Tab verantwortlich oder daran beteiligt ist.</p>
+<p>Der Webspace speichert den Schlüssel nicht. Claude schickt ihn aber bei jeder Anfrage mit, und solange das Skript dort antwortet, kann es die Inhalte lesen. Wer das Skript ändern darf, könnte sie also mitlesen. Was Claude liest, geht an Anthropic. Dafür gilt die <a href="https://www.anthropic.com/legal/privacy">Datenschutzerklärung von Anthropic</a>.</p>
+<p>Beim Abgleich erhält der Webspace wie bei jedem Aufruf die IP-Adresse des Geräts. Gegen Missbrauch merkt er sich einen Tag lang einen Hash davon. Schaltest du die Verbindung aus, werden die Daten auf dem Webspace gelöscht, ebenso, wenn 30 Tage lang keines deiner Geräte nachfragt. Ohne diese Verbindung wird nichts davon übertragen.</p>
 <h2>Links in Notizen</h2>
 <p>Fügst du einen Link ein, fragt dein Gerät den Titel direkt bei der verlinkten Seite ab, bei YouTube-Links bei YouTube. Der Betreiber der Seite erhält dabei wie bei jedem Aufruf deine IP-Adresse und die eingestellte Sprache. Angaben zu dir oder deinen Notizen werden nicht mitgeschickt.</p>
 <h2>Löschen und Zugriff entziehen</h2>
@@ -158,7 +162,7 @@ def policy(l, ort):
 <h2>Änderungen</h2><p>Ändert sich, wie ShredIt mit Daten umgeht, wird diese Seite vorher angepasst. Das Datum oben zeigt den Stand.</p>"""
     return f"""
 <h1>Privacy policy</h1>
-<p class="kurz">ShredIt stores your data on your devices and, if you want, in your own Google Drive. If you invite someone to the merch table, that part is stored encrypted on a web space. The developer cannot read any of it.</p>
+<p class="kurz">ShredIt stores your data on your devices and, if you want, in your own Google Drive. If you invite someone to the merch table, that part is stored encrypted on a web space. The developer cannot read any of it. If you connect Claude to ShredIt, the notes under “Connecting Claude” apply as well.</p>
 <p>Last updated: {STAND[l]}. This policy applies to the ShredIt apps for Windows, Mac and Android and to this website.</p>
 <h2>Who is responsible</h2><p>{n}, {link}</p>
 <h2>What ShredIt stores on your device</h2>
@@ -172,7 +176,7 @@ def policy(l, ort):
 </ul>
 <p>Syncing runs directly between your device and Google. Storage in Google Drive is covered by <a href="https://policies.google.com/privacy?hl=en">Google's privacy policy</a>.</p>
 <h2>How Google user data is used</h2>
-<p>ShredIt uses data from Google services only for the features described here. It is not sold, not used for advertising, not used to train AI models and not passed on to others, except to the band members you invite yourself. ShredIt's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>ShredIt uses data from Google services only for the features described here. It is not sold, not used for advertising, not used to train AI models and not passed on to others, except to the band members you invite yourself and to Claude if you connect it. ShredIt's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <h2>Shared band data</h2>
 <p>Everyone the band folder is shared with sees what is in Band Rehearsal, including the names and e-mail addresses of the people listed there. Google sends the invitation by e-mail. Please only add people who agree to this. Private modules never end up in the band folder.</p>
 <h2>Merch table at gigs</h2>
@@ -180,6 +184,10 @@ def policy(l, ort):
 <p>As with any visit, the web space receives the IP address of the device when syncing. ShredIt asks this website for the address of the web space. Data nobody has used for 400 days is deleted automatically. On request, the person responsible deletes it earlier. Anyone who has the link can see the table and sell, so only give it to the person you invite. Without an invitation, the web space is not used.</p>
 <h2>Product pictures from the shop</h2>
 <p>If you enter the address of your Big Cartel shop in the Merch module, your device loads the public product list and the pictures directly from there. This happens when you open the window “Product pictures” or choose something in it. As with any visit, Big Cartel receives your IP address. Orders, stock or details about you are not sent along. The pictures are then stored on your device and, if you are signed in, in your Google Drive. Without a shop address nothing is requested.</p>
+<h2>Connecting Claude</h2>
+<p>If you connect Claude, the AI assistant by Anthropic, to ShredIt, a copy of your lists, riffs, shreds, tabs and notes is stored encrypted on the web space of the band waldgefluester.com, hosted by Strato. Changes made by Claude also wait there until one of your devices collects them. Band Rehearsal, Merch, Live, pictures, attachments, tasks that come from e‑mails or from a band, and who is responsible for or takes part in a task or tab are not included.</p>
+<p>The web space does not store the key. However, Claude sends it with every request, and while the script there is answering, it can read the contents. Anyone who is allowed to change the script could therefore read them too. What Claude reads goes to Anthropic and is covered by <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
+<p>As with any visit, the web space receives the IP address of the device when syncing. To prevent abuse, it keeps a hash of it for one day. If you turn the connection off, the data on the web space is deleted, and also if none of your devices checks in for 30 days. Without this connection, none of this is transferred.</p>
 <h2>Links in notes</h2>
 <p>When you paste a link, your device asks the linked page directly for its title, or YouTube for YouTube links. As with any visit, the operator of that page receives your IP address and the language you have set. Nothing about you or your notes is sent along.</p>
 <h2>Deleting data and revoking access</h2>
